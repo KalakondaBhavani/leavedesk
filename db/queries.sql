@@ -44,3 +44,8 @@ select m.title ,b.domestic_sales from movie m inner join boxoffice b on  m.id=b.
 --Lesson 6:find the movies whose rating is greather than the avg rating of all movies
 select m.title,b.rating from movie m inner join boxoffice b on m.id=b.movie_id where rating > (select avg(rating) as avg_rating from boxoffice );
 
+--How can you produce a list of the start times for bookings for tennis courts, for the date '2012-09-21'? Return a list of start time and facility name pairings, ordered by the time.
+select b.starttime as start ,f.name from cd.bookings b inner join cd.facilities f on b.facid=f.facid where f.name like 'Tennis Court%' and b.starttime::date ='2012-09-21' order by starttime;
+
+--How can you output a list of all members, including the individual who recommended them (if any)? Ensure that results are ordered by (surname, firstname).
+select m.firstname as memfname,m.surname as memsname,r.firstname as recfname,r.surname as recsname from cd.members m left join cd.members r on m.recommendedby=r.memid order by m.surname,m.firstname;
