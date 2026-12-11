@@ -12,8 +12,7 @@ create table users(
     dept_id int references departments(dept_id),
 	manager_id int references users(user_id),
     created_at timestamp default current_timestamp,
-    is_active boolean default true
-	
+    is_active boolean default true	
 
 );
 create table leave_types(
@@ -55,3 +54,4 @@ CREATE INDEX idx_users_dept ON users(dept_id);
 CREATE INDEX idx_balance_user ON leave_balances(user_id);
 CREATE INDEX idx_requests_user ON leave_requests(user_id);
 CREATE INDEX idx_requests_status ON leave_requests(status);
+CREATE INDEX idx_requests_dates ON leave_requests(start_date, end_date);
